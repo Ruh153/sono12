@@ -1,38 +1,34 @@
-# sono12
+# Play new charts on old Sonolus
 
-Converts downloaded **next-sekai** levels from current Sonolus into collections for
-**Sonolus 0.8.13** (iOS 12) with the **PJSekai+** engine. It runs on GitHub, so no computer is needed.
+This turns a chart from today's Sonolus into one that works on **Sonolus 0.8.13** (iOS 12).
+All you need is a phone.
 
-No songs or game assets are stored in this repository.
+> **Important:** only upload your files to the `inbox` **draft**.
+> Never press **Publish** on it, or your songs become public.
 
-## Keep your files private
-Put `.scp` files **only** in a **draft** release. Never press *Publish release* on it,
-and never commit `.scp` files to the repository.
+## Set up (only once)
 
-## One-time setup
-1. Open [New release](https://github.com/Ruh153/sono12/releases/new).
-2. Create the tag `inbox` and use `inbox` as the title.
-3. Attach your template: an old-app export with exactly one PJSekai+ level,
-   named `template.scp` or `Temp.scp`.
-4. Press **Save draft**.
+1. Open [the inbox page](https://github.com/Ruh153/sono12/releases/new?tag=inbox&title=inbox).
+2. Attach your `Temp.scp` (an old-app export with **one** PJSekai+ level).
+3. Press **Save draft**.
 
-## Converting
-1. In current Sonolus, play a level once, save it to a collection and export it.
-2. Open [Releases](https://github.com/Ruh153/sono12/releases), edit the `inbox` draft,
-   attach the export and press **Save draft**.
-3. Open [Convert charts](https://github.com/Ruh153/sono12/actions/workflows/convert.yml),
-   press **Run workflow** and wait for the green tick.
-4. Reload the draft and download the `converted-...scp` file.
-5. In Sonolus 0.8.13: **Collections → Import**.
+## Add a new song
 
-If a button is missing on a phone, request the desktop site in your browser.
-Every export in the draft is converted on each run, so remove old ones when done.
+1. **Get the chart.** In new Sonolus, play a level once, save it to a collection, then export it.
+2. **Upload it.** Open [Releases](https://github.com/Ruh153/sono12/releases), edit the `inbox` draft,
+   attach the file and press **Save draft**.
+3. **Convert it.** Open [Convert charts](https://github.com/Ruh153/sono12/actions/workflows/convert.yml),
+   press **Run workflow** and wait for the green tick ✅.
+4. **Download it.** Reload the draft and download the file starting with `converted-`.
+5. **Play it.** In Sonolus 0.8.13, go to **Collections → Import**.
 
-## Limits
-- Tested in play with one chart (Teo Expert).
-- Guides, changing scroll speeds and rarer note types are less tested or unsupported.
-  Skipped items are listed as `warnings` in the run log.
-- Run logs are public in a public repository; they show file and level names.
+## If something goes wrong
 
-## On a computer
-`python3 convert.py export.scp template.scp output.scp`
+| Problem | What to do |
+| --- | --- |
+| No **Run workflow** button | Request the desktop site in your browser. |
+| `no downloaded levels` | Play the level first, then export it again. The file should be several MB. |
+| Red ✕ for another reason | Open the failed run and read the last lines of the log. |
+| Some notes are missing | Newer note types may not be supported yet. Check the log for `warnings`. |
+
+Run logs in this repository are public and show file and level names.
